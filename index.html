@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#294c36">
+  <meta name="description" content="Conoce el proceso de creación y transformación de nuestro sendero escolar.">
+  <title>Nuestro Sendero | Plantel 11</title>
+  <style>
+    :root {
+      --forest: #294c36;
+      --green: #668568;
+      --sage: #dce6d8;
+      --cream: #f4f1e8;
+      --ink: #263329;
+      --muted: #68746a;
+      --white: #fff;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--cream); color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif; line-height: 1.6;
+    }
+    header {
+      min-height: 78vh; display: grid; place-items: center; text-align: center;
+      padding: 72px 22px; color: white; position: relative; overflow: hidden;
+      background: linear-gradient(135deg, rgba(25,54,37,.90), rgba(41,76,54,.78)),
+        url("imagenes/1000114229.jpg") center/cover;
+    }
+    .hero { max-width: 760px; position: relative; z-index: 1; }
+    .eyebrow { text-transform: uppercase; letter-spacing: .18em; font-size: .76rem; font-weight: bold; }
+    h1 { font-family: Georgia, serif; font-size: clamp(2.8rem, 8vw, 5.5rem); line-height: 1.05; margin: 18px 0; font-weight: 500; }
+    .hero p { max-width: 570px; margin: 0 auto 28px; font-size: 1.08rem; color: #edf3eb; }
+    .button {
+      display: inline-block; text-decoration: none; background: var(--cream); color: var(--forest);
+      padding: 12px 22px; border-radius: 999px; font-weight: bold;
+    }
+    main { max-width: 1080px; margin: auto; padding: 64px 20px; }
+    .intro { max-width: 700px; margin: 0 auto 48px; text-align: center; }
+    .intro .eyebrow { color: var(--green); }
+    h2 { font: 500 clamp(2rem, 5vw, 3rem)/1.15 Georgia, serif; color: var(--forest); margin: 12px 0; }
+    .intro p { color: var(--muted); }
+    .timeline { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+    .card {
+      background: var(--white); border-radius: 18px; overflow: hidden;
+      box-shadow: 0 8px 28px rgba(35,55,39,.08);
+    }
+    .card img {
+      width: 100%; height: 290px; object-fit: cover; display: block;
+      cursor: zoom-in; transition: transform .35s ease;
+    }
+    .card img:hover { transform: scale(1.025); }
+    .card-body { padding: 22px 24px 25px; }
+    .number { color: var(--green); font-size: .78rem; font-weight: bold; letter-spacing: .13em; }
+    h3 { margin: 5px 0 8px; color: var(--forest); font: 500 1.55rem Georgia, serif; }
+    .card p { margin: 0; color: var(--muted); }
+    .closing {
+      margin-top: 64px; background: var(--forest); color: white; border-radius: 22px;
+      text-align: center; padding: 48px 24px;
+    }
+    .closing h2 { color: white; }
+    .closing p { max-width: 620px; margin: auto; color: #e5eee4; }
+    footer { text-align: center; padding: 26px 18px 36px; color: var(--muted); font-size: .88rem; }
+    .lightbox {
+      display: none; position: fixed; inset: 0; z-index: 10; background: rgba(10,18,12,.92);
+      align-items: center; justify-content: center; padding: 22px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 95vw; max-height: 88vh; object-fit: contain; border-radius: 8px; }
+    .close {
+      position: absolute; top: 16px; right: 22px; color: white; background: transparent;
+      border: 0; font-size: 2.2rem; cursor: pointer;
+    }
+    @media (max-width: 680px) {
+      header { min-height: 70vh; }
+      main { padding: 48px 16px; }
+      .timeline { grid-template-columns: 1fr; gap: 20px; }
+      .card img { height: 245px; }
+      .closing { margin-top: 44px; padding: 38px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="hero">
+      <div class="eyebrow">Colegio de Bachilleres del Estado de Durango · Plantel 11</div>
+      <h1>Nuestro Sendero</h1>
+      <p>Una mirada al proceso, al trabajo en equipo y a los pequeños cambios que transformaron este espacio.</p>
+      <a class="button" href="#proceso">Conoce el proceso ↓</a>
+    </div>
+  </header>
+
+  <main id="proceso">
+    <section class="intro">
+      <div class="eyebrow">De principio a fin</div>
+      <h2>Así construimos este espacio</h2>
+      <p>Este recorrido reúne algunos momentos del proyecto: desde las primeras condiciones del lugar hasta las actividades que realizamos para mejorarlo.</p>
+    </section>
+
+    <section class="timeline" aria-label="Etapas del proyecto">
+      <article class="card">
+        <img src="imagenes/1000125537.jpg" alt="Estado inicial del espacio antes de los trabajos" onclick="openPhoto(this)">
+        <div class="card-body"><div class="number">01 · EL INICIO</div><h3>Así encontramos el espacio</h3><p>Antes de comenzar, observamos las condiciones del área y reconocimos que necesitaba limpieza y atención.</p></div>
+      </article>
+      <article class="card">
+        <img src="imagenes/1000125534.jpg" alt="Participantes trabajando en el área del sendero" onclick="openPhoto(this)">
+        <div class="card-body"><div class="number">02 · MANOS A LA OBRA</div><h3>Comenzamos a trabajar</h3><p>Nos organizamos para preparar el terreno y empezar a darle forma al espacio que queríamos recuperar.</p></div>
+      </article>
+      <article class="card">
+        <img src="imagenes/1000114229.jpg" alt="Área delimitada con piedras alrededor del terreno" onclick="openPhoto(this)">
+        <div class="card-body"><div class="number">03 · LA TRANSFORMACIÓN</div><h3>Dando forma al sendero</h3><p>Fuimos acomodando el área y colocando piedras para delimitar y mejorar su apariencia.</p></div>
+      </article>
+      <article class="card">
+        <img src="imagenes/1000114221.jpg" alt="Grupo de estudiantes reunido en el espacio del proyecto" onclick="openPhoto(this)">
+        <div class="card-body"><div class="number">04 · COLABORACIÓN</div><h3>Trabajo en equipo</h3><p>La participación de nuestros compañeros fue parte importante del proceso. Cada actividad sumó al resultado.</p></div>
+      </article>
+      <article class="card">
+        <img src="imagenes/1000125519.jpg" alt="Dibujo pintado en el muro del espacio escolar" onclick="openPhoto(this)">
+        <div class="card-body"><div class="number">05 · IDENTIDAD</div><h3>Un espacio con personalidad</h3><p>La decoración del muro aportó color y un detalle propio al lugar que estábamos mejorando.</p></div>
+      </article>
+      <article class="card">
+        <img src="imagenes/1000125505.jpg" alt="Estudiantes realizando labores de limpieza en el muro" onclick="openPhoto(this)">
+        <div class="card-body"><div class="number">06 · LOS DETALLES</div><h3>Cuidando el entorno</h3><p>También realizamos labores de limpieza y mejoramiento para hacer más agradable este espacio escolar.</p></div>
+      </article>
+    </section>
+
+    <section class="closing">
+      <div class="eyebrow">Nuestro trabajo deja huella</div>
+      <h2>Un camino hecho entre todos</h2>
+      <p>Este proyecto nos permitió colaborar, recuperar un espacio y comprender que, con organización y esfuerzo, podemos mejorar el entorno que compartimos.</p>
+    </section>
+  </main>
+
+  <footer>Proyecto del Sendero · Colegio de Bachilleres del Estado de Durango, Plantel 11</footer>
+
+  <div class="lightbox" id="lightbox" onclick="closePhoto()">
+    <button class="close" aria-label="Cerrar" onclick="closePhoto()">×</button>
+    <img id="largePhoto" src="" alt="Fotografía ampliada">
+  </div>
+  <script>
+    function openPhoto(photo) {
+      document.getElementById('largePhoto').src = photo.src;
+      document.getElementById('lightbox').classList.add('open');
+    }
+    function closePhoto() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+    document.addEventListener('keydown', function(event) {
+      if (event.key === 'Escape') closePhoto();
+    });
+  </script>
+</body>
+</html>
